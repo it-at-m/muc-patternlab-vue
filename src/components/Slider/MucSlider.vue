@@ -47,8 +47,8 @@
 import { Splide } from "@splidejs/vue-splide";
 import { computed, onMounted, ref, useTemplateRef } from "vue";
 
-import { mucSliderOptions } from "./MucSliderOptions";
 import { MucButton } from "../Button";
+import { mucSliderOptions } from "./MucSliderOptions";
 
 defineSlots<{
   /**

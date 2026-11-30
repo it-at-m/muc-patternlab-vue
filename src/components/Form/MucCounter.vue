@@ -61,7 +61,6 @@
 import { computed, watch } from "vue";
 
 import { MucButton } from "../Button";
-import { MucIcon } from "../Icon";
 import { MucLink } from "../Link";
 
 /**
