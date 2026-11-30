@@ -11,16 +11,14 @@
             aria-label="Slider mit Elementen"
             data-m-slider-splide="m-slider-comment"
           >
-            <button
+            <muc-button
               v-if="showBackArrow"
               aria-label="Vorheriges Element"
               class="previous-button is-control"
               @click="prevSlide"
-            >
-              <svg class="icon">
-                <use xlink:href="#icon-arrow-left"></use>
-              </svg>
-            </button>
+              icon-only
+              icon="arrow-left"
+            />
             <!-- eslint-disable-next-line vue/component-name-in-template-casing -->
             <Splide
               :options="mucSliderOptions"
@@ -29,16 +27,14 @@
             >
               <slot />
             </Splide>
-            <button
+            <muc-button
               v-if="showNextArrow"
               aria-label="Nächstes Element"
               class="next-button is-control"
               @click="nextSlide"
-            >
-              <svg class="icon">
-                <use xlink:href="#icon-arrow-right"></use>
-              </svg>
-            </button>
+              icon-only
+              icon="arrow-right"
+            />
           </section>
         </div>
       </div>
@@ -52,6 +48,7 @@ import { Splide } from "@splidejs/vue-splide";
 import { computed, onMounted, ref, useTemplateRef } from "vue";
 
 import { mucSliderOptions } from "./MucSliderOptions";
+import { MucButton } from "../Button";
 
 defineSlots<{
   /**
