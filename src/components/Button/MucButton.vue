@@ -10,6 +10,7 @@
       'm-button--primary': variant !== 'secondary' && variant !== 'ghost',
       'm-button--animated-right': iconAnimated,
       'm-button--animated-left': iconAnimated && iconShownLeft,
+      'muc-button-icon-only': iconOnly,
       disabled: disabled,
       copied: animateIconSpin,
     }"
@@ -132,16 +133,12 @@ const handleClick = (event: Event) => {
 </script>
 
 <style scoped>
+.muc-button-icon-only {
+  padding: 0.875rem;
+}
+
 .no-left-margin {
   margin-left: 0;
-}
-
-.set-right-margin {
-  margin-right: 0.75rem;
-}
-
-.set-left-margin {
-  margin-left: 0.75rem;
 }
 
 .copied .m-button__icon {
