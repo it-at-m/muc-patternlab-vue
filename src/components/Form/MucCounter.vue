@@ -5,16 +5,14 @@
         <muc-button
           v-on:click="clickedMinus"
           variant="secondary"
+          icon-only
+          icon="minus"
           :disabled="disableMinus"
           :aria-label="
             'Anzahl ' + label + ' reduzieren auf ' + (modelValue - 1)
           "
           :class="{ 'counter-btn--disabled': disableMinus }"
-        >
-          <template #default>
-            <muc-icon icon="minus" />
-          </template>
-        </muc-button>
+        />
       </div>
       <p>
         <strong
@@ -31,14 +29,12 @@
         <muc-button
           v-on:click="clickedPlus"
           variant="secondary"
+          icon-only
+          icon="plus"
           :disabled="disablePlus"
           :aria-label="'Anzahl ' + label + ' erhöhen auf ' + (modelValue + 1)"
           :class="{ 'counter-btn--disabled': disablePlus }"
-        >
-          <template #default>
-            <muc-icon icon="plus" />
-          </template>
-        </muc-button>
+        />
       </div>
     </div>
     <div class="grid-item content-centered-justify-left">
@@ -65,7 +61,6 @@
 import { computed, watch } from "vue";
 
 import { MucButton } from "../Button";
-import { MucIcon } from "../Icon";
 import { MucLink } from "../Link";
 
 /**
