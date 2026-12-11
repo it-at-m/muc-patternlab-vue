@@ -107,6 +107,86 @@ describe("MucSelect.vue", () => {
     expect(selectedLabels(wrapper)).toEqual(["String 2"]);
   });
 
+  it("sorts services alphabetically when search ranking is enabled", async () => {
+    const wrapper = mountSelect({
+      items: [
+        "Reisepass",
+        "Wohnsitzanmeldung",
+        "Personalausweis",
+        "Abholung Reisepass",
+      ],
+      sortSearchResults: true,
+    });
+
+    await wrapper.find(".m-form-group > div").trigger("click");
+
+    const choices = wrapper
+      .findAll(".choices__list--dropdown [data-choice]")
+      .map((c) => c.text());
+
+    expect(choices).toEqual([
+      "Abholung Reisepass",
+      "Personalausweis",
+      "Reisepass",
+      "Wohnsitzanmeldung",
+    ]);
+  });
+
+  it("prioritizes search results and update their order on every input", async () => {
+    const wrapper = mountSelect({
+      items: [
+        "Kinderreisepass",
+        "Reisepass beantragen",
+        "Abholung Reisepass",
+        "Personalausweis",
+        "Reisepass",
+      ],
+      sortSearchResults: true,
+    });
+    await wrapper.find(".m-form-group > div").trigger("click");
+
+    const input = wrapper.find<HTMLInputElement>(".choices__input--cloned");
+
+    input.element.focus();
+
+    const getChoices = () =>
+      wrapper
+        .findAll(".choices__list--dropdown [data-choice]")
+        .map((c) => c.text());
+
+    await input.setValue("Re");
+
+    expect(getChoices()).toEqual([
+      "Reisepass",
+      "Reisepass beantragen",
+      "Abholung Reisepass",
+      "Kinderreisepass",
+    ]);
+
+    await input.setValue("Kinder");
+
+    expect(getChoices()).toEqual(["Kinderreisepass"]);
+
+    await input.setValue("reisepass");
+
+    expect(getChoices()).toEqual([
+      "Reisepass",
+      "Reisepass beantragen",
+      "Abholung Reisepass",
+      "Kinderreisepass",
+    ]);
+
+    await input.setValue("");
+
+    expect(getChoices()).toEqual([
+      "Abholung Reisepass",
+      "Kinderreisepass",
+      "Personalausweis",
+      "Reisepass",
+      "Reisepass beantragen",
+    ]);
+  });
+
   it("preselects an object model value by itemTitle", () => {
     const wrapper = mountSelect({
       items: objectItems,

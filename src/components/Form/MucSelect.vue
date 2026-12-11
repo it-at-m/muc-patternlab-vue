@@ -59,6 +59,7 @@ const {
   noItemFoundMessage = "No items found.",
   itemTitle = "title",
   placeholder,
+  sortSearchResults = false,
 } = defineProps<{
   /**
    * Unique identifier for the select. Required property used to associate the select with its label and hint text for accessibility.
@@ -98,11 +99,55 @@ const {
    * Optional placeholder shown on the input
    */
   placeholder?: string;
+
+  /**
+   * Prioritize search results by relevance and sort equally relevant results alphabetically
+   */
+  sortSearchResults?: boolean;
 }>();
 
 /**
  * Creates an array with the displayed labels.
  */
+
+const collator = new Intl.Collator("de", {
+  sensitivity: "base",
+});
+
+const normalizeSearchText = (value: string): string => {
+  return value.trim().toLocaleLowerCase("de");
+};
+
+const getSearchRank = (label: string, searchTerm: string): number => {
+  const name = normalizeSearchText(label);
+  const query = normalizeSearchText(searchTerm);
+
+  if (!query || name === query) {
+    return 0;
+  }
+
+  if (name.startsWith(query)) {
+    return 1;
+  }
+
+  if (name.split(/[\s-]+/).some((word) => word.startsWith(query))) {
+    return 2;
+  }
+
+  return 3;
+};
+
+const compareSearchResults = (
+  a: string,
+  b: string,
+  searchTerm: string
+): number => {
+  return (
+    getSearchRank(a, searchTerm) - getSearchRank(b, searchTerm) ||
+    collator.compare(a, b)
+  );
+};
+
 const displayedLabels = computed(() => {
   const displayedItems: string[] = [];
   items.forEach((item) => {
@@ -122,6 +167,7 @@ watch(
     noItemFoundMessage,
     itemTitle,
     placeholder,
+    sortSearchResults,
   ],
   () => {
     if (choicesInstance.value) {
@@ -136,7 +182,7 @@ watch(
  * Must be executed for every change, as some of the values cannot be changed on the existing instance.
  */
 const createChoicesInstance = () => {
-  const choices = new Choices(elementRef.value, {
+  const choices: Choices = new Choices(elementRef.value, {
     allowHTML: true,
     itemSelectText: "",
     noResultsText: noItemFoundMessage,
@@ -144,6 +190,10 @@ const createChoicesInstance = () => {
     placeholderValue: placeholder,
     removeItemButton: multiple,
     searchFields: ["label"],
+    ...(sortSearchResults && {
+      shouldSort: true,
+      sorter: (a, b) => collator.compare(String(a.label), String(b.label)),
+    }),
     fuseOptions: {
       includeScore: false,
       threshold: 0.0,
@@ -152,6 +202,16 @@ const createChoicesInstance = () => {
       ignoreLocation: true,
       ignoreFieldNorm: true,
       isCaseSensitive: false,
+      ...(sortSearchResults && {
+        shouldSort: true,
+        sortFn: (a, b) => {
+          const searchTerm = choices.input.value;
+          const labelA = a.matches?.[0]?.value ?? "";
+          const labelB = b.matches?.[0]?.value ?? "";
+
+          return compareSearchResults(labelA, labelB, searchTerm);
+        },
+      }),
     },
   });
 
