@@ -25,6 +25,7 @@
     "./style.css": "./muc-patternlab-vue.css",
     "./muc-patternlab-vue.css": "./muc-patternlab-vue.css",
     "./assets/css/custom-style.css": "./assets/css/custom-style.css",
+    "./assets/css/mde.css": "./assets/css/mde.css",
     "./assets/icons/muc-icons.svg": "./assets/icons/muc-icons.svg",
     "./assets/icons/custom-icons.svg": "./assets/icons/custom-icons.svg"
   },

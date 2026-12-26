@@ -52,22 +52,25 @@ In your Webcomponents root you should import the MDE5-CSS from assets.muenchen.d
 </template>
 
 <style>
-  @import url("https://assets.muenchen.de/mde/1.2.3/css/index.css");
+  @import "@muenchen/muc-patternlab-vue/assets/css/mde.css";
   @import "@muenchen/muc-patternlab-vue/assets/css/custom-style.css";
   @import "@muenchen/muc-patternlab-vue/style.css";
 </style>
 ```
+
+If your project already imports the MDE-CSS directly from assets.muenchen.de, replace that import with `mde.css`. Keeping both can load two different MDE versions.
 
 ### Font setup (required for local development)
 
 When using the library with web components, ensure the MDE fontfaces are loaded in your application's `index.html`:
 
 ```html
-<link
-  href="https://assets.muenchen.de/mde/1.2.3/css/index.css"
-  rel="stylesheet"
-/>
+<style>
+  @import "@muenchen/muc-patternlab-vue/assets/css/mde.css";
+</style>
 ```
+
+This only works if the page is processed by Vite. Static pages, e.g. in the `public` folder, still need the full URL of the MDE-CSS.
 
 Import components from this library in your own component:
 
