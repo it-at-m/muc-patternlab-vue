@@ -51,7 +51,7 @@
     "@storybook/addon-docs": "11.0.4",
     "@storybook/addon-links": "11.0.4",
     "@storybook/vue3-vite": "11.0.4",
-    "@tsconfig/node26": "26.0.0",
+    "@tsconfig/node26": "26.0.2",
     "@types/jsdom": "21.1.7",
     "@types/node": "26.6.12",
     "@vitejs/plugin-vue": "6.1.1",
