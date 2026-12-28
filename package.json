@@ -54,7 +54,7 @@
     "@tsconfig/node26": "26.0.0",
     "@types/jsdom": "21.1.7",
     "@types/node": "26.6.12",
-    "@vitejs/plugin-vue": "6.1.1",
+    "@vitejs/plugin-vue": "6.1.2",
     "@vue/eslint-config-prettier": "10.2.0",
     "@vue/eslint-config-typescript": "14.9.0",
     "@vue/test-utils": "2.6.0",
